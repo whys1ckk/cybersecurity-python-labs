@@ -1,12 +1,13 @@
 import sqlite3
-from typing import List
+
 from fastapi import APIRouter, HTTPException, status
+
 from labs.lab03 import repository
 from labs.lab03.schemas import CategoryCreate, CategoryRead
 
 router = APIRouter(prefix="/categories", tags=["Categories"])
 
-@router.get("", response_model=List[CategoryRead])
+@router.get("", response_model=list[CategoryRead])
 def get_categories():
     """Отримати список усіх категорій."""
     return repository.get_categories()

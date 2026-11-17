@@ -1,5 +1,7 @@
 from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
+
 
 class CategoryCreate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")

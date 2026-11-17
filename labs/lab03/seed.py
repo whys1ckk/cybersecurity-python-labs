@@ -3,6 +3,7 @@ import logging
 import sqlite3
 from contextlib import closing
 from pathlib import Path
+
 from labs.lab03.database import get_connection, initialize_database
 
 BASE_DIR = Path(__file__).resolve().parent

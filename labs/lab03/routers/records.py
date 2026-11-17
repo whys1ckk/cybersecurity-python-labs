@@ -1,17 +1,18 @@
 import sqlite3
-from typing import List, Optional
+
 from fastapi import APIRouter, HTTPException, Query, status
+
 from labs.lab03 import repository
 from labs.lab03.schemas import RecordCreate, RecordRead, RecordReplace
 
 router = APIRouter(prefix="/records", tags=["Records"])
 
-@router.get("", response_model=List[RecordRead])
+@router.get("", response_model=list[RecordRead])
 def get_records(
-    category_id: Optional[int] = Query(None, gt=0),
-    status_val: Optional[str] = Query(None, alias="status"),
-    min_value: Optional[float] = Query(None, ge=0, le=10),
-    q: Optional[str] = Query(None, min_length=1, max_length=120),
+    category_id: int | None = Query(None, gt=0),
+    status_val: str | None = Query(None, alias="status"),
+    min_value: float | None = Query(None, ge=0, le=10),
+    q: str | None = Query(None, min_length=1, max_length=120),
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0)
 ):
@@ -65,8 +66,8 @@ def delete_record(record_id: int):
     if not success:
         raise HTTPException(status_code=404, detail="Запис не знайдено.")
 
-@router.post("/bulk", response_model=List[RecordRead], status_code=status.HTTP_201_CREATED)
-def create_records_bulk(payload: List[RecordCreate]):
+@router.post("/bulk", response_model=list[RecordRead], status_code=status.HTTP_201_CREATED)
+def create_records_bulk(payload: list[RecordCreate]):
     """Пакетне створення записів в одній атомарній транзакції."""
     if not (1 <= len(payload) <= 100):
         raise HTTPException(status_code=422, detail="Кількість елементів пакета має бути від 1 до 100.")

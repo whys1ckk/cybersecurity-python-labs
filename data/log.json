@@ -672,5 +672,81 @@
             "",
             "NoUsername123!"
         ]
+    },
+    {
+        "timestamp": "2026-11-02T18:33:08.632825+00:00",
+        "function": "register_user",
+        "status": "SUCCESS",
+        "args": [
+            "admin_user",
+            "SuperSecurePassword123!"
+        ]
+    },
+    {
+        "timestamp": "2026-11-02T18:33:08.634316+00:00",
+        "function": "register_user",
+        "status": "FAILED",
+        "error": "Пароль надто короткий (9 симв.). Мінімальна довжина — 16 символів!",
+        "args": [
+            "analyst_01",
+            "Short123!"
+        ]
+    },
+    {
+        "timestamp": "2026-11-02T18:33:08.634865+00:00",
+        "function": "register_user",
+        "status": "SUCCESS",
+        "args": [
+            "security_officer",
+            "Complex_And_Long_Password_2026"
+        ]
+    },
+    {
+        "timestamp": "2026-11-02T18:33:08.635410+00:00",
+        "function": "register_user",
+        "status": "FAILED",
+        "error": "Користувач повинен мати логін (username не може бути порожнім)!",
+        "args": [
+            "",
+            "NoUsername123!"
+        ]
+    },
+    {
+        "timestamp": "2026-11-03T19:45:38.784766+00:00",
+        "function": "register_user",
+        "status": "SUCCESS",
+        "args": [
+            "admin_user",
+            "SuperSecurePassword123!"
+        ]
+    },
+    {
+        "timestamp": "2026-11-03T19:45:38.786894+00:00",
+        "function": "register_user",
+        "status": "FAILED",
+        "error": "Пароль надто короткий (9 симв.). Мінімальна довжина — 16 символів!",
+        "args": [
+            "analyst_01",
+            "Short123!"
+        ]
+    },
+    {
+        "timestamp": "2026-11-03T19:45:38.787726+00:00",
+        "function": "register_user",
+        "status": "SUCCESS",
+        "args": [
+            "security_officer",
+            "Complex_And_Long_Password_2026"
+        ]
+    },
+    {
+        "timestamp": "2026-11-03T19:45:38.788546+00:00",
+        "function": "register_user",
+        "status": "FAILED",
+        "error": "Користувач повинен мати логін (username не може бути порожнім)!",
+        "args": [
+            "",
+            "NoUsername123!"
+        ]
     }
 ]

@@ -1,8 +1,11 @@
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
-from shared.student import STUDENT_NAME, GROUP_NAME, VARIANT_NUMBER
+
 from labs.lab03.database import initialize_database
 from labs.lab03.routers import categories, records
+from shared.student import GROUP_NAME, STUDENT_NAME, VARIANT_NUMBER
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

@@ -1,14 +1,15 @@
-import sqlite3
 from contextlib import closing
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from labs.lab03.database import get_connection
 
-def get_categories() -> List[Dict[str, Any]]:
+
+def get_categories() -> list[dict[str, Any]]:
     with closing(get_connection()) as conn:
         cursor = conn.execute("SELECT id, name FROM categories ORDER BY id ASC")
         return [{"id": row[0], "name": row[1]} for row in cursor.fetchall()]
 
-def create_category(name: str) -> Dict[str, Any]:
+def create_category(name: str) -> dict[str, Any]:
     with closing(get_connection()) as conn:
         with conn:
             cursor = conn.execute("INSERT INTO categories (name) VALUES (?)", (name,))
@@ -16,12 +17,11 @@ def create_category(name: str) -> Dict[str, Any]:
         return {"id": cat_id, "name": name}
 
 def delete_category(category_id: int) -> bool:
-    with closing(get_connection()) as conn:
-        with conn:
-            cursor = conn.execute("DELETE FROM categories WHERE id = ?", (category_id,))
-            return cursor.rowcount > 0
+    with closing(get_connection()) as conn, conn:
+        cursor = conn.execute("DELETE FROM categories WHERE id = ?", (category_id,))
+        return cursor.rowcount > 0
 
-def get_record_by_id(record_id: int) -> Optional[Dict[str, Any]]:
+def get_record_by_id(record_id: int) -> dict[str, Any] | None:
     with closing(get_connection()) as conn:
         cursor = conn.execute(
             """SELECT r.id, r.code, r.title, r.category_id, r.value, r.status, c.name
@@ -38,19 +38,19 @@ def get_record_by_id(record_id: int) -> Optional[Dict[str, Any]]:
         }
 
 def get_records(
-    category_id: Optional[int] = None,
-    status: Optional[str] = None,
-    min_value: Optional[float] = None,
-    q: Optional[str] = None,
+    category_id: int | None = None,
+    status: str | None = None,
+    min_value: float | None = None,
+    q: str | None = None,
     limit: int = 20,
     offset: int = 0
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     query = """
         SELECT r.id, r.code, r.title, r.category_id, r.value, r.status, c.name
         FROM records r JOIN categories c ON r.category_id = c.id
         WHERE 1=1
     """
-    params: List[Any] = []
+    params: list[Any] = []
     
     if category_id is not None:
         query += " AND r.category_id = ?"
@@ -78,7 +78,7 @@ def get_records(
             for row in cursor.fetchall()
         ]
 
-def create_record(data: Dict[str, Any]) -> Dict[str, Any]:
+def create_record(data: dict[str, Any]) -> dict[str, Any]:
     with closing(get_connection()) as conn:
         with conn:
             cursor = conn.execute(
@@ -89,7 +89,7 @@ def create_record(data: Dict[str, Any]) -> Dict[str, Any]:
             rec_id = cursor.lastrowid
     return get_record_by_id(rec_id) # type: ignore
 
-def update_record(record_id: int, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def update_record(record_id: int, data: dict[str, Any]) -> dict[str, Any] | None:
     with closing(get_connection()) as conn:
         with conn:
             cursor = conn.execute(
@@ -102,12 +102,11 @@ def update_record(record_id: int, data: Dict[str, Any]) -> Optional[Dict[str, An
     return get_record_by_id(record_id)
 
 def delete_record(record_id: int) -> bool:
-    with closing(get_connection()) as conn:
-        with conn:
-            cursor = conn.execute("DELETE FROM records WHERE id = ?", (record_id,))
-            return cursor.rowcount > 0
+    with closing(get_connection()) as conn, conn:
+        cursor = conn.execute("DELETE FROM records WHERE id = ?", (record_id,))
+        return cursor.rowcount > 0
 
-def create_records_bulk(records_data: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def create_records_bulk(records_data: list[dict[str, Any]]) -> list[dict[str, Any]]:
     with closing(get_connection()) as conn:
         with conn:
             created_ids = []
